@@ -1,0 +1,128 @@
+/* BACKGROUND ANIMATION */
+
+body{
+margin:0;
+font-family:'Segoe UI', Arial;
+min-height:100vh;
+background:linear-gradient(270deg,#0f1c8c,#1e3cff,#000428,#004e92);
+background-size:800% 800%;
+animation:bgMove 15s infinite;
+}
+
+@keyframes bgMove{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+
+/* HEADER */
+
+.top-header{
+position:relative;
+padding:25px;
+text-align:center;
+color:white;
+}
+
+.title{
+font-size:40px;
+letter-spacing:3px;
+text-shadow:0 0 10px #fff,0 0 20px #00f,0 0 40px #00f;
+animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+from{ text-shadow:0 0 10px white;}
+to{ text-shadow:0 0 30px cyan;}
+}
+
+
+/* LOGO */
+
+.logo,.trophy{
+position:absolute;
+top:10px;
+width:80px;
+animation:float 4s ease-in-out infinite;
+}
+
+.logo{ right:30px; }
+.trophy{ left:30px; }
+
+@keyframes float{
+0%{transform:translateY(0px);}
+50%{transform:translateY(-10px);}
+100%{transform:translateY(0px);}
+}
+
+
+/* NAVBAR */
+
+.navbar-nav .nav-link{
+font-size:18px;
+font-weight:bold;
+margin:0 10px;
+transition:0.3s;
+}
+
+.navbar-nav .nav-link:hover{
+color:yellow;
+text-shadow:0 0 10px yellow;
+transform:scale(1.1);
+}
+
+
+/* CARDS */
+
+.card{
+margin-top:40px;
+padding:30px;
+border-radius:15px;
+background:white;
+box-shadow:0 10px 30px rgba(0,0,0,0.4);
+transition:0.4s;
+}
+
+.card:hover{
+transform:translateY(-10px) scale(1.02);
+box-shadow:0 20px 40px rgba(0,0,0,0.6);
+}
+
+.card h2{
+color:#0b0b4f;
+margin-bottom:15px;
+}
+
+
+/* TEAM BOX */
+
+.team-box{
+background:black;
+color:white;
+padding:15px;
+border-radius:10px;
+font-weight:bold;
+transition:0.4s;
+cursor:pointer;
+}
+
+.team-box:hover{
+background:orange;
+transform:scale(1.1) rotate(3deg);
+box-shadow:0 0 20px orange;
+}
+
+
+/* SCROLL REVEAL */
+
+.reveal{
+opacity:0;
+transform:translateY(60px);
+transition:all 1s ease;
+}
+
+.reveal.active{
+opacity:1;
+transform:translateY(0);
+}

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IPL 2026 — Points Table</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Rajdhani', sans-serif;
+  background: linear-gradient(180deg, #04040f 0%, #0a0a2e 100%);
+  min-height: 100vh;
+  color: #fff;
+  padding-bottom: 40px;
+  overflow-x: hidden;
+}
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image: linear-gradient(rgba(255,215,0,0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,215,0,0.025) 1px, transparent 1px);
+  background-size: 50px 50px;
+  z-index: 0; pointer-events: none;
+  animation: gridMove 20s linear infinite;
+}
+@keyframes gridMove { 0% { transform: translateY(0); } 100% { transform: translateY(50px); } }
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-thumb { background: linear-gradient(#FFD700,#1a1aff); border-radius: 3px; }
+
+.page-header { text-align: center; padding: 50px 20px 30px; position: relative; z-index: 1; }
+.season-tag {
+  display: inline-block;
+  background: linear-gradient(135deg,#FFD700,#ff6b00);
+  color: #000;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.65rem; font-weight: 900;
+  letter-spacing: 0.2em; padding: 4px 14px;
+  border-radius: 20px; margin-bottom: 10px;
+}
+.page-header h1 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(1.3rem,4vw,2.8rem);
+  font-weight: 900; letter-spacing: 0.15em;
+  background: linear-gradient(135deg,#FFD700 0%,#fff 50%,#FFD700 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  filter: drop-shadow(0 0 20px rgba(255,215,0,0.5));
+  animation: slideDown 1s cubic-bezier(0.16,1,0.3,1) both;
+}
+@keyframes slideDown { from { transform: translateY(-50px); opacity:0; } to { transform: translateY(0); opacity:1; } }
+
+.navbar {
+  background: rgba(5,5,20,0.95); backdrop-filter: blur(20px);
+  text-align: center; padding: 0;
+  border-bottom: 1px solid rgba(255,215,0,0.15);
+  position: sticky; top: 0; z-index: 100;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+}
+.navbar a {
+  display: inline-block; color: rgba(255,255,255,0.8);
+  text-decoration: none; padding: 16px 18px;
+  font-family: 'Rajdhani', sans-serif; font-weight: 600;
+  font-size: 0.9rem; letter-spacing: 0.1em;
+  text-transform: uppercase; position: relative; transition: color 0.3s;
+}
+.navbar a::after {
+  content:''; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+  width: 0; height: 2px; background: linear-gradient(90deg,#FFD700,#4444ff); transition: width 0.4s;
+}
+.navbar a:hover { color: #FFD700; }
+.navbar a:hover::after { width: 70%; }
+
+/* LEGEND */
+.legend {
+  display: flex; justify-content: center; gap: 20px;
+  flex-wrap: wrap; padding: 15px 20px;
+  position: relative; z-index: 1;
+}
+.legend-item {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 0.8rem; color: rgba(255,255,255,0.6);
+}
+.legend-dot {
+  width: 10px; height: 10px; border-radius: 50%;
+}
+.dot-playoff { background: rgba(255,215,0,0.8); box-shadow: 0 0 8px rgba(255,215,0,0.5); }
+.dot-safe { background: rgba(68,68,255,0.8); }
+.dot-out { background: rgba(255,68,68,0.6); }
+
+/* TABLE */
+.table-wrap {
+  width: 95%; max-width: 1000px; margin: 0 auto;
+  border-radius: 20px; overflow: hidden;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.5);
+  border: 1px solid rgba(255,215,0,0.15);
+  position: relative; z-index: 1;
+  animation: fadeUp 0.8s cubic-bezier(0.16,1,0.3,1) 0.2s both;
+}
+@keyframes fadeUp { from { transform: translateY(40px); opacity:0; } to { transform: translateY(0); opacity:1; } }
+
+table { width: 100%; border-collapse: collapse; background: rgba(10,10,46,0.85); backdrop-filter: blur(20px); }
+thead tr { background: linear-gradient(135deg,rgba(255,215,0,0.15),rgba(68,68,255,0.15)); }
+th {
+  padding: 16px 10px;
+  font-family: 'Orbitron', sans-serif; font-size: 0.65rem;
+  font-weight: 700; letter-spacing: 0.15em; color: #FFD700;
+  text-transform: uppercase; border-bottom: 2px solid rgba(255,215,0,0.2);
+}
+td {
+  padding: 14px 10px; text-align: center;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  font-size: 0.9rem; font-weight: 500; color: rgba(255,255,255,0.85);
+  transition: background 0.2s;
+}
+tbody tr {
+  transition: all 0.3s;
+  animation: rowIn 0.5s both;
+}
+tbody tr:hover { background: rgba(255,215,0,0.06) !important; }
+
+/* Row animations stagger */
+tbody tr:nth-child(1) { animation-delay: 0.05s; }
+tbody tr:nth-child(2) { animation-delay: 0.1s; }
+tbody tr:nth-child(3) { animation-delay: 0.15s; }
+tbody tr:nth-child(4) { animation-delay: 0.2s; }
+tbody tr:nth-child(5) { animation-delay: 0.25s; }
+tbody tr:nth-child(6) { animation-delay: 0.3s; }
+tbody tr:nth-child(7) { animation-delay: 0.35s; }
+tbody tr:nth-child(8) { animation-delay: 0.4s; }
+tbody tr:nth-child(9) { animation-delay: 0.45s; }
+tbody tr:nth-child(10) { animation-delay: 0.5s; }
+
+@keyframes rowIn { from { opacity:0; transform: translateX(-20px); } to { opacity:1; transform: translateX(0); } }
+
+/* Top 4 rows highlight */
+.playoff-row { background: rgba(255,215,0,0.05) !important; border-left: 3px solid rgba(255,215,0,0.5); }
+
+.rank-num {
+  font-family: 'Orbitron', sans-serif; font-size: 0.9rem;
+  font-weight: 900; color: rgba(255,215,0,0.7);
+}
+.rank-num.top { color: #FFD700; font-size: 1.1rem; }
+
+.team-name {
+  font-family: 'Orbitron', sans-serif; font-size: 0.85rem;
+  font-weight: 700; color: #fff; letter-spacing: 0.1em;
+}
+
+.pts {
+  font-family: 'Orbitron', sans-serif; font-size: 1.1rem;
+  font-weight: 900; color: #FFD700;
+}
+
+.nrr-pos { color: #4CAF50; }
+.nrr-neg { color: #FF6B6B; }
+
+.win-pill {
+  background: rgba(76,175,80,0.15); color: #4CAF50;
+  border: 1px solid rgba(76,175,80,0.3); border-radius: 12px;
+  padding: 3px 10px; font-weight: 700; display: inline-block;
+}
+.loss-pill {
+  background: rgba(255,107,107,0.12); color: #FF6B6B;
+  border: 1px solid rgba(255,107,107,0.25); border-radius: 12px;
+  padding: 3px 10px; font-weight: 700; display: inline-block;
+}
+
+@media (max-width: 768px) {
+  th, td { padding: 10px 6px; font-size: 0.8rem; }
+  .team-name { font-size: 0.75rem; }
+  .pts { font-size: 0.95rem; }
+  th:nth-child(3), td:nth-child(3) { display: none; }
+  .navbar a { padding: 12px 8px; font-size: 0.78rem; }
+}
+</style>
+</head>
+<body>
+
+<div class="page-header">
+  <div class="season-tag">IPL 2026</div>
+  <h1>Points Table</h1>
+</div>
+
+<nav class="navbar">
+  <a href="index.html">About IPL</a>
+  <a href="index.html#teams">Teams</a>
+  <a href="shedule.html">Schedule</a>
+  <a href="table.html">Points Table</a>
+  <a href="ticket.html">Book Tickets</a>
+</nav>
+
+<div class="legend">
+  <div class="legend-item"><div class="legend-dot dot-playoff"></div> Playoff Qualification Zone</div>
+  <div class="legend-item"><div class="legend-dot dot-safe"></div> Mid Table</div>
+  <div class="legend-item"><div class="legend-dot dot-out"></div> Elimination Zone</div>
+</div>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+  <th>Rank</th><th>Team</th><th>Played</th>
+  <th>Won</th><th>Lost</th><th>NRR</th><th>Points</th>
+</tr>
+</thead>
+<tbody>
+<tr class="playoff-row"><td><span class="rank-num top">1</span></td><td><span class="team-name">SRH</span></td><td>14</td><td><span class="win-pill">10</span></td><td><span class="loss-pill">4</span></td><td class="nrr-pos">+1.150</td><td class="pts">20</td></tr>
+<tr class="playoff-row"><td><span class="rank-num top">2</span></td><td><span class="team-name">MI</span></td><td>14</td><td><span class="win-pill">9</span></td><td><span class="loss-pill">4</span></td><td class="nrr-pos">+1.059</td><td class="pts">19</td></tr>
+<tr class="playoff-row"><td><span class="rank-num top">3</span></td><td><span class="team-name">CSK</span></td><td>14</td><td><span class="win-pill">9</span></td><td><span class="loss-pill">5</span></td><td class="nrr-pos">+1.143</td><td class="pts">18</td></tr>
+<tr class="playoff-row"><td><span class="rank-num top">4</span></td><td><span class="team-name">GT</span></td><td>14</td><td><span class="win-pill">8</span></td><td><span class="loss-pill">5</span></td><td class="nrr-pos">+1.028</td><td class="pts">17</td></tr>
+<tr><td><span class="rank-num">5</span></td><td><span class="team-name">LSG</span></td><td>14</td><td><span class="win-pill">10</span></td><td><span class="loss-pill">4</span></td><td class="nrr-pos">+0.897</td><td class="pts">20</td></tr>
+<tr><td><span class="rank-num">6</span></td><td><span class="team-name">RCB</span></td><td>14</td><td><span class="win-pill">7</span></td><td><span class="loss-pill">7</span></td><td class="nrr-neg">-0.140</td><td class="pts">14</td></tr>
+<tr><td><span class="rank-num">7</span></td><td><span class="team-name">RR</span></td><td>14</td><td><span class="win-pill">10</span></td><td><span class="loss-pill">4</span></td><td class="nrr-neg">-0.114</td><td class="pts">20</td></tr>
+<tr><td><span class="rank-num">8</span></td><td><span class="team-name">KKR</span></td><td>14</td><td><span class="win-pill">10</span></td><td><span class="loss-pill">4</span></td><td class="nrr-neg">-0.150</td><td class="pts">20</td></tr>
+<tr><td><span class="rank-num">9</span></td><td><span class="team-name">DC</span></td><td>14</td><td><span class="win-pill">10</span></td><td><span class="loss-pill">4</span></td><td class="nrr-neg">-0.195</td><td class="pts">20</td></tr>
+<tr><td><span class="rank-num">10</span></td><td><span class="team-name">PBKS</span></td><td>14</td><td><span class="win-pill">10</span></td><td><span class="loss-pill">4</span></td><td class="nrr-neg">-1.250</td><td class="pts">20</td></tr>
+</tbody>
+</table>
+</div>
+
+</body>
+</html>

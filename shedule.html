@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IPL 2026 — Full Schedule</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Rajdhani', sans-serif;
+  background: linear-gradient(180deg, #04040f 0%, #0a0a2e 100%);
+  min-height: 100vh;
+  color: #fff;
+  padding: 0 0 40px;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image:
+    linear-gradient(rgba(255,215,0,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,215,0,0.025) 1px, transparent 1px);
+  background-size: 50px 50px;
+  z-index: 0;
+  pointer-events: none;
+  animation: gridMove 20s linear infinite;
+}
+
+@keyframes gridMove { 0% { transform: translateY(0); } 100% { transform: translateY(50px); } }
+
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-thumb { background: linear-gradient(#FFD700, #1a1aff); border-radius: 3px; }
+
+/* HEADER */
+.page-header {
+  text-align: center;
+  padding: 50px 20px 30px;
+  position: relative; z-index: 1;
+}
+
+.page-header h1 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(1.3rem, 4vw, 2.8rem);
+  font-weight: 900;
+  letter-spacing: 0.15em;
+  background: linear-gradient(135deg, #FFD700 0%, #fff 50%, #FFD700 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 0 20px rgba(255,215,0,0.5));
+  animation: slideDown 1s cubic-bezier(0.16,1,0.3,1) both;
+}
+
+@keyframes slideDown { from { transform: translateY(-50px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+.season-tag {
+  display: inline-block;
+  background: linear-gradient(135deg, #FFD700, #ff6b00);
+  color: #000;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.65rem;
+  font-weight: 900;
+  letter-spacing: 0.2em;
+  padding: 4px 14px;
+  border-radius: 20px;
+  margin-bottom: 10px;
+}
+
+/* NAVBAR */
+.navbar {
+  background: rgba(5,5,20,0.95);
+  backdrop-filter: blur(20px);
+  text-align: center;
+  padding: 0;
+  border-bottom: 1px solid rgba(255,215,0,0.15);
+  position: sticky; top: 0; z-index: 100;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+}
+
+.navbar a {
+  display: inline-block;
+  color: rgba(255,255,255,0.8);
+  text-decoration: none;
+  padding: 16px 18px;
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 600;
+  font-size: 0.9rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  position: relative;
+  transition: color 0.3s;
+}
+
+.navbar a::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 50%;
+  transform: translateX(-50%);
+  width: 0; height: 2px;
+  background: linear-gradient(90deg, #FFD700, #4444ff);
+  transition: width 0.4s;
+}
+
+.navbar a:hover { color: #FFD700; }
+.navbar a:hover::after { width: 70%; }
+
+/* FILTER TABS */
+.filter-bar {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 20px;
+  position: relative; z-index: 1;
+}
+
+.filter-btn {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,215,0,0.2);
+  color: rgba(255,255,255,0.7);
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  padding: 8px 16px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.3s;
+  text-transform: uppercase;
+}
+
+.filter-btn:hover, .filter-btn.active {
+  background: linear-gradient(135deg, rgba(255,215,0,0.2), rgba(68,68,255,0.2));
+  border-color: #FFD700;
+  color: #FFD700;
+  box-shadow: 0 0 15px rgba(255,215,0,0.2);
+}
+
+/* TABLE WRAPPER */
+.table-wrap {
+  width: 95%;
+  max-width: 1100px;
+  margin: 0 auto;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.5);
+  border: 1px solid rgba(255,215,0,0.15);
+  position: relative; z-index: 1;
+  animation: fadeUp 0.8s cubic-bezier(0.16,1,0.3,1) 0.2s both;
+}
+
+@keyframes fadeUp { from { transform: translateY(40px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: rgba(10,10,46,0.8);
+  backdrop-filter: blur(20px);
+}
+
+thead tr {
+  background: linear-gradient(135deg, rgba(255,215,0,0.15), rgba(68,68,255,0.15));
+}
+
+th {
+  padding: 16px 12px;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: #FFD700;
+  text-transform: uppercase;
+  border-bottom: 2px solid rgba(255,215,0,0.2);
+}
+
+td {
+  padding: 13px 12px;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  text-align: center;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: rgba(255,255,255,0.85);
+  transition: background 0.2s;
+}
+
+tbody tr {
+  transition: all 0.3s;
+  animation: rowIn 0.4s both;
+}
+
+tbody tr:hover {
+  background: rgba(255,215,0,0.07) !important;
+}
+
+@keyframes rowIn { from { opacity: 0; transform: translateX(-20px); } to { opacity: 1; transform: translateX(0); } }
+
+/* Stagger rows */
+tbody tr:nth-child(1)  { animation-delay: 0.05s; }
+tbody tr:nth-child(2)  { animation-delay: 0.08s; }
+tbody tr:nth-child(3)  { animation-delay: 0.11s; }
+tbody tr:nth-child(4)  { animation-delay: 0.14s; }
+tbody tr:nth-child(5)  { animation-delay: 0.17s; }
+tbody tr:nth-child(6)  { animation-delay: 0.20s; }
+tbody tr:nth-child(7)  { animation-delay: 0.23s; }
+tbody tr:nth-child(8)  { animation-delay: 0.26s; }
+tbody tr:nth-child(9)  { animation-delay: 0.29s; }
+tbody tr:nth-child(10) { animation-delay: 0.32s; }
+
+.match-num {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.75rem;
+  color: rgba(255,215,0,0.6);
+  font-weight: 700;
+}
+
+.match-date {
+  color: rgba(255,255,255,0.55);
+  font-size: 0.85rem;
+}
+
+.match-teams {
+  font-weight: 700;
+  color: #fff;
+  font-size: 0.95rem;
+}
+
+.match-venue {
+  color: rgba(255,255,255,0.6);
+}
+
+.match-time {
+  background: rgba(255,215,0,0.1);
+  color: #FFD700;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.7rem;
+  padding: 4px 10px;
+  border-radius: 12px;
+  display: inline-block;
+  border: 1px solid rgba(255,215,0,0.2);
+}
+
+.hidden { display: none; }
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  th, td { padding: 10px 6px; font-size: 0.8rem; }
+  .match-teams { font-size: 0.85rem; }
+  .page-header h1 { font-size: 1.1rem; }
+  .filter-btn { font-size: 0.6rem; padding: 6px 12px; }
+  .navbar a { padding: 12px 8px; font-size: 0.75rem; }
+}
+
+@media (max-width: 480px) {
+  th:nth-child(5), td:nth-child(5) { display: none; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="page-header">
+  <div class="season-tag">IPL 2026</div>
+  <h1>Full League Schedule — 70 Matches</h1>
+</div>
+
+<nav class="navbar">
+  <a href="index.html">About IPL</a>
+  <a href="index.html#teams">Teams</a>
+  <a href="shedule.html">Schedule</a>
+  <a href="table.html">Points Table</a>
+  <a href="ticket.html">Book Tickets</a>
+</nav>
+
+<div class="filter-bar">
+  <button class="filter-btn active" onclick="filterMatches('all', this)">All Matches</button>
+  <button class="filter-btn" onclick="filterMatches('CSK', this)">CSK</button>
+  <button class="filter-btn" onclick="filterMatches('MI', this)">MI</button>
+  <button class="filter-btn" onclick="filterMatches('RCB', this)">RCB</button>
+  <button class="filter-btn" onclick="filterMatches('KKR', this)">KKR</button>
+  <button class="filter-btn" onclick="filterMatches('SRH', this)">SRH</button>
+  <button class="filter-btn" onclick="filterMatches('DC', this)">DC</button>
+  <button class="filter-btn" onclick="filterMatches('RR', this)">RR</button>
+  <button class="filter-btn" onclick="filterMatches('GT', this)">GT</button>
+  <button class="filter-btn" onclick="filterMatches('LSG', this)">LSG</button>
+  <button class="filter-btn" onclick="filterMatches('PBKS', this)">PBKS</button>
+</div>
+
+<div class="table-wrap">
+<table id="scheduleTable">
+<thead>
+<tr>
+  <th>#</th><th>Date</th><th>Match</th><th>Venue</th><th>Time</th>
+</tr>
+</thead>
+<tbody>
+<tr data-teams="CSK MI"><td class="match-num">1</td><td class="match-date">Mar 22</td><td class="match-teams">CSK vs MI</td><td class="match-venue">Chennai</td><td><span class="match-time">7:30 PM</span></td></tr>
+<tr data-teams="RCB KKR"><td class="match-num">2</td><td class="match-date">Mar 23</td><td class="match-teams">RCB vs KKR</td><td class="match-venue">Bengaluru</td><td><span class="match-time">7:30 PM</span></td></tr>
+<tr data-teams="DC RR"><td class="match-num">3</td><td class="match-date">Mar 24</td><td class="match-teams">DC vs RR</td><td class="match-venue">Delhi</td><td><span class="match-time">7:30 PM</span></td></tr>
+<tr data-teams="SRH PBKS"><td class="match-num">4</td><td class="match-date">Mar 25</td><td class="match-teams">SRH vs PBKS</td><td class="match-venue">Hyderabad</td><td><span class="match-time">7:30 PM</span></td></tr>
+<tr data-teams="GT LSG"><td class="match-num">5</td><td class="match-date">Mar 26</td><td class="match-teams">GT vs LSG</td><td class="match-venue">Ahmedabad</td><td><span class="match-time">7:30 PM</span></td></tr>
+<tr data-teams="MI RCB"><td class="match-num">6</td><td class="match-date">Mar 27</td><td class="match-teams">MI vs RCB</td><td class="match-venue">Mumbai</td><td><span class="match-time">7:30 PM</span></td></tr>
+<tr data-teams="KKR DC"><td class="match-num">7</td><td class="match-date">Mar 28</td><td class="match-teams">KKR vs DC</td><td class="match-venue">Kolkata</td><td><span class="match-time">7:30 PM</span></td></tr>
+<tr data-teams="RR SRH"><td class="match-num">8</td><td class="match-date">Mar 29</td><td class="match-teams">RR vs SRH</td><td class="match-venue">Jaipur</td><td><span class="match-time">7:30 PM</span></td></tr>
+<tr data-teams="PBKS GT"><td class="match-num">9</td><td class="match-date">Mar 30</td><td class="match-teams">PBKS vs GT</td><td class="match-venue">Mohali</td><td><span class="match-time">7:30 PM</span></td></tr>
+<tr data-teams="LSG CSK"><td class="match-num">10</td><td class="match-date">Mar 31</td><td class="match-teams">LSG vs CSK</td><td class="match-venue">Lucknow</td><td><span class="match-time">7:30 PM</span></td></tr>
+<tr data-teams="MI KKR"><td class="match-num">11</td><td class="match-date">Apr 1</td><td class="match-teams">MI vs KKR</td><td class="match-venue">Mumbai</td><td><span class="match-time">7:30 PM</span></td></tr>
+<tr data-teams="RCB RR"><td class="match-num">12</td><td class="match-date">Apr 2</td><td class="match-teams">RCB vs RR</td><td class="match-venue">Bengaluru</td><td><span class="match-time">7:30 PM</span></td></tr>
+<tr data-teams="DC SRH"><td class="match-num">13</td><td class="match-date">Apr 3</td><td class="match-teams">DC vs SRH</td><td class="match-venue">Delhi</td><td><span class="match-time">7:30 PM</span></td></tr>
+<tr data-teams="PBKS LSG"><td class="match-num">14</td><td class="match-date">Apr 4</td><td class="match-teams">PBKS vs LSG</td><td class="match-venue">Mohali</td><td><span class="match-time">7:30 PM</span></td></tr>
+<tr data-teams="GT CSK"><td class="match-num">15</td><td class="match-date">Apr 5</td><td class="match-teams">GT vs CSK</td><td class="match-venue">Ahmedabad</td><td><span class="match-time">7:30 PM</span></td></tr>
+<tr data-teams="MI DC"><td class="match-num">16</td><td class="match-date">Apr 6</td><td class="match-teams">MI vs DC</td><td class="match-venue">Mumbai</td><td><span class="match-time">7:30 PM</span></td></tr>
+<tr data-teams="KKR RR"><td class="match-num">17</td><td class="match-date">Apr 7</td><td class="match-teams">KKR vs RR</td><td class="match-venue">Kolkata</td><td><span class="match-time">7:30 PM</span></td></tr>
+<tr data-teams="SRH LSG"><td class="match-num">18</td><td class="match-date">Apr 8</td><td class="match-teams">SRH vs LSG</td><td class="match-venue">Hyderabad</td><td><span class="match-time">7:30 PM</span></td></tr>
+<tr data-teams="PBKS CSK"><td class="match-num">19</td><td class="match-date">Apr 9</td><td class="match-teams">PBKS vs CSK</td><td class="match-venue">Mohali</td><td><span class="match-time">7:30 PM</span></td></tr>
+<tr data-teams="GT RCB"><td class="match-num">20</td><td class="match-date">Apr 10</td><td class="match-teams">GT vs RCB</td><td class="match-venue">Ahmedabad</td><td><span class="match-time">7:30 PM</span></td></tr>
+<tr data-teams="MI RR"><td class="match-num">21</td><td class="match-date">Apr 11</td><td class="match-teams">MI vs RR</td><td class="match-venue">Mumbai</td><td><span class="match-time">7:30 PM</span></td></tr>
+<tr data-teams="KKR SRH"><td class="match-num">22</td><td class="match-date">Apr 12</td><td class="match-teams">KKR vs SRH</td><td class="match-venue">Kolkata</td><td><span class="match-time">7:30 PM</span></td></tr>
+<tr data-teams="DC LSG"><td class="match-num">23</td><td class="match-date">Apr 13</td><td class="match-teams">DC vs LSG</td><td class="match-venue">Delhi</td><td><span class="match-time">7:30 PM</span></td></tr>
+<tr data-teams="PBKS RCB"><td class="match-num">24</td><td class="match-date">Apr 14</td><td class="match-teams">PBKS vs RCB</td><td class="match-venue">Mohali</td><td><span class="match-time">7:30 PM</span></td></tr>
+<tr data-teams="GT MI"><td class="match-num">25</td><td class="match-date">Apr 15</td><td class="match-teams">GT vs MI</td><td class="match-venue">Ahmedabad</td><td><span class="match-time">7:30 PM</span></td></tr>
+<tr data-teams="CSK KKR"><td class="match-num">26</td><td class="match-date">Apr 16</td><td class="match-teams">CSK vs KKR</td><td class="match-venue">Chennai</td><td><span class="match-time">7:30 PM</span></td></tr>
+<tr data-teams="RR PBKS"><td class="match-num">27</td><td class="match-date">Apr 17</td><td class="match-teams">RR vs PBKS</td><td class="match-venue">Jaipur</td><td><span class="match-time">7:30 PM</span></td></tr>
+<tr data-teams="SRH GT"><td class="match-num">28</td><td class="match-date">Apr 18</td><td class="match-teams">SRH vs GT</td><td class="match-venue">Hyderabad</td><td><span class="match-time">7:30 PM</span></td></tr>
+<tr data-teams="LSG RCB"><td class="match-num">29</td><td class="match-date">Apr 19</td><td class="match-teams">LSG vs RCB</td><td class="match-venue">Lucknow</td><td><span class="match-time">7:30 PM</span></td></tr>
+<tr data-teams="DC CSK"><td class="match-num">30</td><td class="match-date">Apr 20</td><td class="match-teams">DC vs CSK</td><td class="match-venue">Delhi</td><td><span class="match-time">7:30 PM</span></td></tr>
+<tr data-teams="MI SRH"><td class="match-num">31</td><td class="match-date">Apr 21</td><td class="match-teams">MI vs SRH</td><td class="match-venue">Mumbai</td><td><span class="match-time">7:30 PM</span></td></tr>
+<tr data-teams="KKR PBKS"><td class="match-num">32</td><td class="match-date">Apr 22</td><td class="match-teams">KKR vs PBKS</td><td class="match-venue">Kolkata</td><td><span class="match-time">7:30 PM</span></td></tr>
+<tr data-teams="RR GT"><td class="match-num">33</td><td class="match-date">Apr 23</td><td class="match-teams">RR vs GT</td><td class="match-venue">Jaipur</td><td><span class="match-time">7:30 PM</span></td></tr>
+<tr data-teams="LSG MI"><td class="match-num">34</td><td class="match-date">Apr 24</td><td class="match-teams">LSG vs MI</td><td class="match-venue">Lucknow</td><td><span class="match-time">7:30 PM</span></td></tr>
+<tr data-teams="RCB CSK"><td class="match-num">35</td><td class="match-date">Apr 25</td><td class="match-teams">RCB vs CSK</td><td class="match-venue">Bengaluru</td><td><span class="match-time">7:30 PM</span></td></tr>
+<tr data-teams="DC PBKS"><td class="match-num">36</td><td class="match-date">Apr 26</td><td class="match-teams">DC vs PBKS</td><td class="match-venue">Delhi</td><td><span class="match-time">7:30 PM</span></td></tr>
+<tr data-teams="KKR GT"><td class="match-num">37</td><td class="match-date">Apr 27</td><td class="match-teams">KKR vs GT</td><td class="match-venue">Kolkata</td><td><span class="match-time">7:30 PM</span></td></tr>
+<tr data-teams="RR LSG"><td class="match-num">38</td><td class="match-date">Apr 28</td><td class="match-teams">RR vs LSG</td><td class="match-venue">Jaipur</td><td><span class="match-time">7:30 PM</span></td></tr>
+<tr data-teams="SRH RCB"><td class="match-num">39</td><td class="match-date">Apr 29</td><td class="match-teams">SRH vs RCB</td><td class="match-venue">Hyderabad</td><td><span class="match-time">7:30 PM</span></td></tr>
+<tr data-teams="MI PBKS"><td class="match-num">40</td><td class="match-date">Apr 30</td><td class="match-teams">MI vs PBKS</td><td class="match-venue">Mumbai</td><td><span class="match-time">7:30 PM</span></td></tr>
+<tr data-teams="CSK RR"><td class="match-num">41</td><td class="match-date">May 1</td><td class="match-teams">CSK vs RR</td><td class="match-venue">Chennai</td><td><span class="match-time">7:30 PM</span></td></tr>
+<tr data-teams="DC GT"><td class="match-num">42</td><td class="match-date">May 2</td><td class="match-teams">DC vs GT</td><td class="match-venue">Delhi</td><td><span class="match-time">7:30 PM</span></td></tr>
+<tr data-teams="KKR LSG"><td class="match-num">43</td><td class="match-date">May 3</td><td class="match-teams">KKR vs LSG</td><td class="match-venue">Kolkata</td><td><span class="match-time">7:30 PM</span></td></tr>
+<tr data-teams="SRH CSK"><td class="match-num">44</td><td class="match-date">May 4</td><td class="match-teams">SRH vs CSK</td><td class="match-venue">Hyderabad</td><td><span class="match-time">7:30 PM</span></td></tr>
+<tr data-teams="RCB MI"><td class="match-num">45</td><td class="match-date">May 5</td><td class="match-teams">RCB vs MI</td><td class="match-venue">Bengaluru</td><td><span class="match-time">7:30 PM</span></td></tr>
+<tr data-teams="PBKS DC"><td class="match-num">46</td><td class="match-date">May 6</td><td class="match-teams">PBKS vs DC</td><td class="match-venue">Mohali</td><td><span class="match-time">7:30 PM</span></td></tr>
+<tr data-teams="GT RR"><td class="match-num">47</td><td class="match-date">May 7</td><td class="match-teams">GT vs RR</td><td class="match-venue">Ahmedabad</td><td><span class="match-time">7:30 PM</span></td></tr>
+<tr data-teams="LSG SRH"><td class="match-num">48</td><td class="match-date">May 8</td><td class="match-teams">LSG vs SRH</td><td class="match-venue">Lucknow</td><td><span class="match-time">7:30 PM</span></td></tr>
+<tr data-teams="KKR CSK"><td class="match-num">49</td><td class="match-date">May 9</td><td class="match-teams">KKR vs CSK</td><td class="match-venue">Kolkata</td><td><span class="match-time">7:30 PM</span></td></tr>
+<tr data-teams="MI GT"><td class="match-num">50</td><td class="match-date">May 10</td><td class="match-teams">MI vs GT</td><td class="match-venue">Mumbai</td><td><span class="match-time">7:30 PM</span></td></tr>
+<tr data-teams="RR RCB"><td class="match-num">51</td><td class="match-date">May 11</td><td class="match-teams">RR vs RCB</td><td class="match-venue">Jaipur</td><td><span class="match-time">7:30 PM</span></td></tr>
+<tr data-teams="DC KKR"><td class="match-num">52</td><td class="match-date">May 12</td><td class="match-teams">DC vs KKR</td><td class="match-venue">Delhi</td><td><span class="match-time">7:30 PM</span></td></tr>
+<tr data-teams="SRH MI"><td class="match-num">53</td><td class="match-date">May 13</td><td class="match-teams">SRH vs MI</td><td class="match-venue">Hyderabad</td><td><span class="match-time">7:30 PM</span></td></tr>
+<tr data-teams="PBKS RR"><td class="match-num">54</td><td class="match-date">May 14</td><td class="match-teams">PBKS vs RR</td><td class="match-venue">Mohali</td><td><span class="match-time">7:30 PM</span></td></tr>
+<tr data-teams="GT CSK"><td class="match-num">55</td><td class="match-date">May 15</td><td class="match-teams">GT vs CSK</td><td class="match-venue">Ahmedabad</td><td><span class="match-time">7:30 PM</span></td></tr>
+<tr data-teams="LSG DC"><td class="match-num">56</td><td class="match-date">May 16</td><td class="match-teams">LSG vs DC</td><td class="match-venue">Lucknow</td><td><span class="match-time">7:30 PM</span></td></tr>
+<tr data-teams="RCB PBKS"><td class="match-num">57</td><td class="match-date">May 17</td><td class="match-teams">RCB vs PBKS</td><td class="match-venue">Bengaluru</td><td><span class="match-time">7:30 PM</span></td></tr>
+<tr data-teams="RR KKR"><td class="match-num">58</td><td class="match-date">May 18</td><td class="match-teams">RR vs KKR</td><td class="match-venue">Jaipur</td><td><span class="match-time">7:30 PM</span></td></tr>
+<tr data-teams="SRH GT"><td class="match-num">59</td><td class="match-date">May 19</td><td class="match-teams">SRH vs GT</td><td class="match-venue">Hyderabad</td><td><span class="match-time">7:30 PM</span></td></tr>
+<tr data-teams="MI LSG"><td class="match-num">60</td><td class="match-date">May 20</td><td class="match-teams">MI vs LSG</td><td class="match-venue">Mumbai</td><td><span class="match-time">7:30 PM</span></td></tr>
+<tr data-teams="CSK RCB"><td class="match-num">61</td><td class="match-date">May 21</td><td class="match-teams">CSK vs RCB</td><td class="match-venue">Chennai</td><td><span class="match-time">7:30 PM</span></td></tr>
+<tr data-teams="DC RR"><td class="match-num">62</td><td class="match-date">May 22</td><td class="match-teams">DC vs RR</td><td class="match-venue">Delhi</td><td><span class="match-time">7:30 PM</span></td></tr>
+<tr data-teams="KKR MI"><td class="match-num">63</td><td class="match-date">May 23</td><td class="match-teams">KKR vs MI</td><td class="match-venue">Kolkata</td><td><span class="match-time">7:30 PM</span></td></tr>
+<tr data-teams="PBKS SRH"><td class="match-num">64</td><td class="match-date">May 24</td><td class="match-teams">PBKS vs SRH</td><td class="match-venue">Mohali</td><td><span class="match-time">7:30 PM</span></td></tr>
+<tr data-teams="GT LSG"><td class="match-num">65</td><td class="match-date">May 25</td><td class="match-teams">GT vs LSG</td><td class="match-venue">Ahmedabad</td><td><span class="match-time">7:30 PM</span></td></tr>
+<tr data-teams="CSK DC"><td class="match-num">66</td><td class="match-date">May 26</td><td class="match-teams">CSK vs DC</td><td class="match-venue">Chennai</td><td><span class="match-time">7:30 PM</span></td></tr>
+<tr data-teams="RR MI"><td class="match-num">67</td><td class="match-date">May 27</td><td class="match-teams">RR vs MI</td><td class="match-venue">Jaipur</td><td><span class="match-time">7:30 PM</span></td></tr>
+<tr data-teams="SRH KKR"><td class="match-num">68</td><td class="match-date">May 28</td><td class="match-teams">SRH vs KKR</td><td class="match-venue">Hyderabad</td><td><span class="match-time">7:30 PM</span></td></tr>
+<tr data-teams="PBKS GT"><td class="match-num">69</td><td class="match-date">May 29</td><td class="match-teams">PBKS vs GT</td><td class="match-venue">Mohali</td><td><span class="match-time">7:30 PM</span></td></tr>
+<tr data-teams="LSG CSK"><td class="match-num">70</td><td class="match-date">May 30</td><td class="match-teams">LSG vs CSK</td><td class="match-venue">Lucknow</td><td><span class="match-time">7:30 PM</span></td></tr>
+</tbody>
+</table>
+</div>
+
+<script>
+function filterMatches(team, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('#scheduleTable tbody tr').forEach(row => {
+    if (team === 'all') {
+      row.classList.remove('hidden');
+    } else {
+      const teams = row.dataset.teams || '';
+      row.classList.toggle('hidden', !teams.includes(team));
+    }
+  });
+}
+</script>
+</body>
+</html>
